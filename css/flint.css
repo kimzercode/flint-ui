@@ -131,6 +131,21 @@ canvas {
    Library components honour `hidden` instead of inventing .is-hidden. */
 [hidden] { display: none !important; }
 
+/* Screen-reader-only text. Uses clip-path for reliable hiding across
+   browsers (inset 50% hides the element visually but keeps it for AT). */
+.fl-sr-only,
+.fl-screen-reader-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 input,
 button,
 textarea,
@@ -168,13 +183,30 @@ a { color: var(--fl-accent); text-decoration: none; }
 
 /* Active items preview what a real icon would do: the placeholder takes the
    active color (currentColor = whatever the item's selection color is).
-   Content-list rows keep neutral icons on their tint, like Gmail mail rows. */
-.fl-tab[aria-current="page"] .fl-icon,
-.fl-tab.is-active .fl-icon,
-.fl-nav-item[aria-current="page"] .fl-icon,
-.fl-nav-item.is-active .fl-icon {
+   Content-list rows keep neutral icons on their tint, like Gmail mail rows.
+   Real glyphs opt out (:not(:has(...))): a colored block behind a PNG icon is
+   noise, and a raster glyph cannot take currentColor anyway. */
+.fl-tab[aria-current="page"] .fl-icon:not(:has(img, svg)),
+.fl-tab.is-active .fl-icon:not(:has(img, svg)),
+.fl-nav-item[aria-current="page"] .fl-icon:not(:has(img, svg)),
+.fl-nav-item.is-active .fl-icon:not(:has(img, svg)) {
   background: currentColor;
 }
+
+/* Real glyphs: an <img> or <svg> inside the placeholder fills the box and the
+   wireframe fill steps aside. display:block keeps the glyph off the text
+   baseline (an inline image rides on the baseline and leaves a descent gap
+   below it); 100% sizing follows the component's box (nav 20px, chip 18px,
+   list 24px) instead of the markup's width/height attributes. */
+.fl-icon img,
+.fl-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.fl-icon:has(img),
+.fl-icon:has(svg) { background: none; }
 
 /* --------------------------------------------------------------------------
    3. Base shell — app bar / scrolling content / bottom tab bar
@@ -447,7 +479,12 @@ a { color: var(--fl-accent); text-decoration: none; }
   .fl-fab:hover { background: var(--fl-hover); }
 }
 .fl-fab:active { background: var(--fl-divider); }
-.fl-fab .fl-icon { width: 24px; height: 24px; background: currentColor; }
+/* The FAB's glyph: 24dp, and the wireframe fill is colorized to preview the
+   accent — but only for a true placeholder. A real glyph (the notes sample's
+   PNG plus) must not get a colored block behind it; the FAB itself carries
+   the accent identity. */
+.fl-fab .fl-icon { width: 24px; height: 24px; }
+.fl-fab .fl-icon:not(:has(img, svg)) { background: currentColor; }
 
 @media (min-width: 905px) {
   .fl-fab { right: calc((100% - var(--fl-content-max)) / 2 + var(--fl-space-4)); }
@@ -1117,13 +1154,14 @@ body.fl-drawer-open .fl-scrim { opacity: 1; pointer-events: auto; }
 @media (min-width: 905px) {
   .fl-shell-drawer {
     grid-template-columns: 280px 1fr;
+    grid-template-rows: auto 1fr;
   }
-  .fl-shell-drawer .fl-top-bar { grid-column: 1 / -1; }
+  .fl-shell-drawer .fl-top-bar { grid-column: 2; }
+  .fl-shell-drawer .fl-drawer { grid-row: 1 / -1; }
   .fl-shell-drawer .fl-content { grid-row: 2; }
 
   .fl-drawer {
     position: static;
-    grid-row: 2;
     width: auto;
     transform: none;
     transition: none;
@@ -1134,6 +1172,11 @@ body.fl-drawer-open .fl-scrim { opacity: 1; pointer-events: auto; }
     z-index: auto;
   }
   .fl-scrim { display: none; }
+
+  /* Drawer header needs safe-area top inset to align with top bar height */
+  .fl-drawer__header {
+    padding-top: calc(var(--fl-space-3) + env(safe-area-inset-top, 0px));
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -2125,7 +2168,10 @@ dialog.fl-sheet--full {
   letter-spacing: 0.01785714em;
 }
 
-.fl-menu .fl-option { width: auto; }   /* popover width: fit-content basis */
+/* Rows span the panel (M2 menu anatomy): the hover/state tint covers the full
+   row width instead of stopping at each row's own text. The panel still hugs
+   its widest row — the popover's fit-content sizing — so menus stay compact;
+   the base .fl-option width:100% does the rest. */
 
 /* Fullwidth surface: the panel takes its invoker's width and sits attached
    beneath it (MDC's menu-surface--fullwidth). flint.js sets the width from
