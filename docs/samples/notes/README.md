@@ -5,23 +5,16 @@ icons of its own, no build step. It is the rebuild of
 `prototype/test-mdl2.html` and the gate for 0.5.0: if a component could not
 carry its part, it showed up here.
 
-**Two chrome arrangements, one app.** Both pages share `notes.css` and
-`notes.js`; they differ only in where two controls sit.
+**One chrome arrangement.** Keep's pattern: hamburger inside the search pill,
+note actions in the editor's meta footer.
 
-| Page | Hamburger | Note actions (⋮) |
-|---|---|---|
-| `index.html` — Keep's arrangement | inside the search pill | in the editor's meta footer |
-| `classic.html` — classic arrangement | beside the pill, its own button | in the editor's top bar |
-
-Open either file directly (they use relative paths: `../../css` and `../../js`),
-or visit `/samples/notes/` and `/samples/notes/classic.html` on the docs site.
-The drawer footer links the two.
+Open the file directly (it uses relative paths: `../../css` and `../../js`),
+or visit `/samples/notes/` on the docs site.
 
 ```
 samples/notes/
   index.html     Keep's chrome + the seed notes (the data lives here)
-  classic.html   the same app with the classic chrome
-  notes.css      author CSS: bar alignment, masonry fallback, canvas, empty state
+  notes.css      author CSS: masonry fallback, canvas, empty state
   notes.js       app logic: model, views, masonry, editor, labels, menu, undo
   README.md      this file
 ```
@@ -36,10 +29,10 @@ samples/notes/
 | Drawer | `.fl-drawer`, `.fl-drawer__header` (phones), `.fl-nav`, `.fl-nav-item`, `.fl-section-label`, `.fl-divider`, `.fl-drawer__footer` |
 | Note grid | `.fl-card` as a real `<button>`, `__title`, `__text`, a `.fl-chip` tag — packed into columns by `notes.js`, with balanced CSS columns as the no-JS fallback |
 | Create | `.fl-fab` at both widths (no compose bar), in every view — Archive included |
-| Editor | `fl-dialog--fullscreen` — full-bleed below 600px, a 560px card above. Header: back · screen-reader title · (⋮ on `classic.html`) |
+| Editor | `fl-dialog--fullscreen` — full-bleed below 600px, a 560px card above. Header: back · screen-reader title |
 | Canvas | two naked controls (`notes-canvas__title` / `__body`), authored by the sample — not a field |
-| Meta footer | `.fl-dialog__actions` on a hairline: "Edited …" and, on `index.html`, the ⋮ button |
-| Label picker | a second `fl-dialog` with `.fl-option` radio rows, opened from ⋮ → Labels… |
+| Meta footer | `.fl-dialog__actions` on a hairline: "Edited …" and the ⋮ button |
+| Label picker | a second `fl-dialog` with `.fl-option` radio rows, opened from ⋮ → Labels |
 | Editor ⋮ menu | `.fl-menu[popover]` + `.fl-option`, a **child of the dialog** (a modal makes its siblings inert) |
 | Feedback | `.fl-snackbar` + `flint.snackbar.show/hide`, one action (Undo / Open) |
 | Empty state | composition (M2 has no empty-state component) |
@@ -51,8 +44,8 @@ light-dismiss and top-layer stacking come from `<dialog>` and `popover`.
 ## App logic (this is author code, by contract)
 
 - **State:** an in-memory array. Reload resets it. `?state=empty` starts with no
-  notes; `?state=snack` opens the snackbar preview. Both pages accept both.
-- **Seed = markup:** the notes in `index.html`/`classic.html` are the seed;
+  notes; `?state=snack` opens the snackbar preview.
+- **Seed = markup:** the notes in `index.html` are the seed;
   `notes.js` reads them into the model on load, so the sample data lives in one
   place. The archived seed card carries `hidden`, so it does not show up in the
   list with scripting off.
@@ -69,7 +62,7 @@ light-dismiss and top-layer stacking come from `<dialog>` and `popover`.
 - **Labels:** one per note, chosen in the picker dialog. Creating a note while a
   label view is active pre-assigns that label. A note is never born archived,
   so composing from Archive files the note in Notes and takes the view there.
-- **⋮ menu:** Labels…, Duplicate (inserts the copy right after the original),
+- **⋮ menu:** Labels, Duplicate (inserts the copy right after the original),
   Archive/Unarchive and Delete. Everything but Labels closes the editor.
 - **Undo is real:** the snackbar's Undo re-inserts a deleted note at its old
   index or reverses an archive; after a duplicate, the action becomes **Open**
@@ -89,7 +82,7 @@ client-side sample — documented, not hidden.
 - The bar's `<h1>` is visually hidden, not removed — heading navigation still
   announces the current view, exactly as the drawer row does visually.
 - Every icon-only control has a label: "Open navigation", "Close navigation",
-  "Close note", "Note actions".
+  "Back to notes", "Delete note", "Note actions".
 - The editor canvas has no visible labels, so both controls carry `aria-label`
   ("Title", "Note") and a placeholder. The caret is the focus indicator, as in
   Keep (recorded deviation).

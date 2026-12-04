@@ -4,11 +4,8 @@
    rhythm, the card's preview clamp, the note canvas inside the editor, the
    empty state and the drawer's own details.
 
-   Two pages share this file: index.html (Keep's chrome) and classic.html
-   (the classic arrangement). They differ only in where two controls sit —
-   the hamburger (inside or beside the search pill) and the editor's more
-   button (meta footer or top bar) — so there is no variant selector here;
-   each page's markup decides, and every rule below is shared. */
+   One page, Keep's chrome arrangement: hamburger inside the search pill,
+   delete and more buttons in the editor header. */
 
 /* --- Shell --------------------------------------------------------------- *
  * The list is the app's surface: the content column is fluid so the masonry
@@ -25,30 +22,16 @@
 
 /* --- Top bar ------------------------------------------------------------- *
  * No title: the search pill takes the slot the title used to hold. On phones
- * the bar is the default bar (hamburger + pill); ≥905 the brand sits over the
- * drawer column and the pill starts where the content column does. */
-.notes-brand {
-  display: none;
-  align-items: center;
-  gap: var(--fl-space-3);
-  flex: 0 0 264px;
-  padding-inline-start: var(--fl-space-2);   /* icon lands on the drawer rows' 24px */
-  font-size: 22px;
-  color: var(--fl-text);
-}
-.notes-brand .fl-icon { width: 24px; height: 24px; }
-
+ * the bar is the default bar (hamburger inside pill); ≥905 the drawer is
+ * full-height with its brand header, and the pill starts where the content
+ * column does. The more button (⋮) sits in the editor's meta footer (not here). */
 @media (min-width: 905px) {
   .notes-bar { gap: 0; padding-inline-end: var(--fl-space-4); }
-  .notes-brand { display: flex; }
   .notes-bar .fl-top-bar__search { margin-inline-start: var(--fl-space-4); }
 }
 
-/* The pill's leading slot is the library's field-icon slot (.fl-field__icon:
-   48px wide, glyph centred) — the sample only decides when it shows. Both
-   pages keep the magnifier once the drawer is pinned; only index.html also
-   has the hamburger inside the pill, and only below 905px (the --pin
-   modifier hides that copy when the drawer is fixed). */
+/* The pill's leading slot: index.html has the hamburger inside the pill on
+   mobile; on desktop the drawer is pinned so the magnifier replaces it. */
 .notes-search__glyph--pin { display: none; }
 @media (min-width: 905px) {
   .notes-search__glyph--pin { display: inline-flex; }
@@ -141,16 +124,11 @@
 }
 
 /* --- Drawer -------------------------------------------------------------- *
- * Brand row on phones (the bar has no title to carry the app name); hidden at
- * 905px, where the bar's brand does that job. The rows are already the
- * library's full-bleed rounded-right shape; Archive gets its own group. */
+ * Brand row: on phones the bar has no title, so the drawer names the app.
+ * ≥905 the drawer is full-height and its header carries the brand. */
 .notes-drawer__brand .fl-icon { width: 24px; height: 24px; }
 .notes-drawer__brand-name { color: var(--fl-text); }
 .notes-drawer__brand .fl-icon-btn { margin-inline-start: auto; }
-
-@media (min-width: 905px) {
-  .notes-drawer__brand { display: none; }
-}
 
 .notes-drawer .fl-section-label {
   margin: var(--fl-space-3) 0 var(--fl-space-1);
@@ -176,7 +154,8 @@
  * A note is not a field: the title and body are naked controls on the dialog
  * surface (Keep's compose canvas). No box, no label, no ring — the caret is
  * the focus indicator, exactly as in the reference. The dialog keeps the
- * chrome (header, hairline, meta footer); the canvas owns only type. */
+ * chrome (header, hairline, meta footer); the canvas owns only type.
+ * Delete and more buttons sit in the header. */
 .notes-editor .fl-dialog__body {
   display: flex;
   flex-direction: column;
@@ -221,13 +200,26 @@
   }
 }
 
-/* The header is an app bar, not a form: the back control stays left at every
-   width (the library's simple-dialog rule swaps it to the trailing edge). */
-dialog.fl-dialog--fullscreen.notes-editor .fl-dialog__header > [data-fl-close] { order: 0; }
-.notes-editor__more { margin-inline-start: auto; }
+/* Editor app bar (Keep arrangement): back arrow alone on the left, delete and
+   more pinned right, at every width. Two library behaviors are overridden here:
+   - ≥600px the fullscreen dialog moves the leading control to the right (M2
+     simple-dialog pattern); this sample keeps the app-bar arrangement, so the
+     control returns to DOM order.
+   - The sr-only title cannot be the spacer (it is position:absolute, so it is
+     out of flow and its flex-grow is ignored); the group is pushed right with
+     an auto margin instead. The group also drops the actions-row padding the
+     library gives .fl-dialog__actions — inside the header it is a toolbar,
+     not the footer row. */
+dialog.fl-dialog--fullscreen.notes-editor .fl-dialog__header > [data-fl-close] {
+  order: 0;
+}
+dialog.fl-dialog--fullscreen.notes-editor .fl-dialog__header .fl-dialog__actions {
+  margin-inline-start: auto;
+  padding: 0;
+  gap: var(--fl-space-1);
+}
 
-/* Meta footer: one caption, one hairline, and (on index.html) the more
-   button. classic.html puts that button in the top bar instead. */
+/* Meta footer: one caption and a hairline. (Delete and more moved to header.) */
 .notes-editor__footer {
   align-items: center;
   border-top: 1px solid var(--fl-divider);
@@ -246,17 +238,4 @@ dialog.fl-dialog--fullscreen.notes-editor .fl-dialog__header > [data-fl-close] {
  * Four rows and a decision: narrower than the 560px reading card. */
 dialog.notes-labels { width: min(92vw, 320px); }
 
-/* --- Utilities ----------------------------------------------------------- *
- * The note's current view is still announced (the bar's h1 moved off-screen,
- * it did not disappear): the drawer's selected row names the view visually. */
-.notes-sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-}
+

@@ -12,32 +12,31 @@
 </head>
 <body class="fl-reset notes-app">
 
-<!-- Variant A — "Keep": the hamburger sits inside the search pill and the
-     editor's more button sits in the meta footer. classic.html is the same
-     app with those two controls in the classic places. One shell at every
-     width: the drawer is off-canvas below 905px and the pinned column above
-     it; there is no bottom nav and no compose bar. -->
+<!-- "Keep" arrangement: hamburger inside search pill, delete and more buttons in editor header.
+     One shell at every width: drawer off-canvas below 905px, pinned 280px column above;
+     no bottom nav, no compose bar. -->
 <div class="fl-shell-drawer">
 
   <!-- No visible title: the search pill takes the title's slot, exactly as
        Keep's phone bar does. The h1 stays for heading navigation. -->
   <header class="fl-top-bar fl-top-bar--transparent notes-bar">
-    <span class="notes-brand"><span class="fl-icon" aria-hidden="true"></span>Flint Notes</span>
-    <h1 class="fl-top-bar__title notes-sr" id="view-title">Notes</h1>
+    <h1 class="fl-top-bar__title fl-sr-only" id="view-title">Notes</h1>
     <div class="fl-field fl-top-bar__search">
       <div class="fl-field__box">
-        <!-- Keep's phone bar puts the menu control inside the pill. It is a
-             real button in the field's leading slot (the library supports
-             interactive icons there); ≥905 the drawer is pinned, so the
-             magnifier replaces it. -->
+        <!-- Mobile: hamburger menu inside pill. Desktop: drawer is pinned, so magnifier replaces it. -->
         <button class="fl-field__icon fl-field__icon--leading fl-only-mobile notes-search__menu"
                 type="button" data-fl-drawer-open
                 aria-label="Open navigation" aria-controls="notes-drawer" aria-expanded="false">
-          <span class="fl-icon" aria-hidden="true"></span>
+          <span class="fl-icon">
+            <img src="images/baseline_menu_black_24dp.png" width="22" height="22">
+          </span>
+          <span class="fl-screen-reader-text">Open navigation</span>
         </button>
         <span class="fl-field__icon fl-field__icon--leading notes-search__glyph notes-search__glyph--pin"
               aria-hidden="true">
-          <span class="fl-icon"></span>
+          <span class="fl-icon">
+            <img src="images/outline_search_black_24dp.png" width="22" height="22">
+          </span>
         </span>
         <input class="fl-field__input" type="search" id="search"
                aria-label="Search notes" placeholder="Search notes">
@@ -46,15 +45,12 @@
   </header>
 
   <aside class="fl-drawer notes-drawer" id="notes-drawer" aria-label="Navigation">
-    <!-- Phones only: the bar carries no title, so the drawer names the app.
-         ≥905 the bar's brand does that and this row is hidden. -->
+    <!-- Drawer names the app at every width. Mobile: tap scrim (or link) to close.
+         The brand icon is the library's gray wireframe placeholder on purpose:
+         the sample has no logo yet, and a real glyph would fake one. -->
     <div class="fl-drawer__header notes-drawer__brand">
       <span class="fl-icon" aria-hidden="true"></span>
       <span class="notes-drawer__brand-name">Flint Notes</span>
-      <button class="fl-icon-btn fl-only-mobile" type="button" data-fl-drawer-close
-              aria-label="Close navigation">
-        <span class="fl-icon" aria-hidden="true"></span>
-      </button>
     </div>
 
     <!-- Views are client-side state, so the rows are buttons. The sample owns
@@ -69,13 +65,13 @@
       <p class="fl-section-label fl-drawer__section">Labels</p>
       <nav class="fl-nav" aria-label="Labels">
         <button class="fl-nav-item" type="button" data-view="work">
-          <span class="fl-icon" aria-hidden="true"></span> Work
+          <span class="fl-icon"><img src="images/baseline_tag_black_24dp.png" width="20" height="20"></span> Work
         </button>
         <button class="fl-nav-item" type="button" data-view="personal">
-          <span class="fl-icon" aria-hidden="true"></span> Personal
+          <span class="fl-icon"><img src="images/baseline_tag_black_24dp.png" width="20" height="20"></span> Personal
         </button>
         <button class="fl-nav-item" type="button" data-view="ideas">
-          <span class="fl-icon" aria-hidden="true"></span> Ideas
+          <span class="fl-icon"><img src="images/baseline_tag_black_24dp.png" width="20" height="20"></span> Ideas
         </button>
       </nav>
 
@@ -83,15 +79,12 @@
 
       <nav class="fl-nav" aria-label="More views">
         <button class="fl-nav-item" type="button" data-view="archive">
-          <span class="fl-icon" aria-hidden="true"></span> Archive
+          <span class="fl-icon"><img src="images/outline_archive_black_24dp.png" width="20" height="20"></span> Archive
         </button>
       </nav>
     </div>
 
     <div class="fl-drawer__footer notes-drawer__footer">
-      <!-- The two pages are one app with two chrome arrangements; this link
-           is the honest way to compare them. -->
-      <a class="notes-drawer__switch" href="classic.html">Classic layout →</a>
       <span class="notes-drawer__note">In-memory sample — reload resets it</span>
     </div>
   </aside>
@@ -148,21 +141,31 @@
   </main>
 
   <button class="fl-fab" type="button" id="new-note" aria-label="Take a note">
-    <span class="fl-icon" aria-hidden="true"></span>
+    <span class="fl-icon"><img src="images/baseline_add_black_24dp.png" width="22" height="22"></span>
   </button>
 </div>
 
 <!-- Editor: the M2 full-screen dialog. Below 600px it fills the viewport;
-     above it is a 560px card (the library's type swap). The promoting action
-     is Close — edits are live, there is no Save button. The body is a canvas,
-     not a field: the title and body are naked controls (see notes.css). -->
+     above it is a 560px card (the library's type swap). Edits are live —
+     there is no Save button — so the leading control is a back arrow, Keep's
+     detail-screen affordance (navigation into live content), not the close X
+     of a form modal. The body is a canvas, not a field (see notes.css). -->
 <dialog class="fl-dialog fl-dialog--fullscreen notes-editor" id="editor" aria-labelledby="editor-title">
   <div class="fl-dialog__surface">
     <div class="fl-dialog__header">
-      <button class="fl-icon-btn" type="button" data-fl-close aria-label="Close note">
-        <span class="fl-icon" aria-hidden="true"></span>
+      <button class="fl-icon-btn" type="button" data-fl-close aria-label="Back to notes">
+        <span class="fl-icon"><img src="images/baseline_arrow_back_black_24dp.png" width="22" height="22"></span>
       </button>
-      <h2 class="fl-dialog__title notes-sr" id="editor-title">Edit note</h2>
+      <h2 class="fl-dialog__title fl-sr-only" id="editor-title">Edit note</h2>
+      <div class="fl-dialog__actions">
+        <button class="fl-icon-btn" type="button" id="delete-note" aria-label="Delete note">
+          <span class="fl-icon"><img src="images/baseline_delete_outline_black_24dp.png" width="22" height="22"></span>
+        </button>
+        <button class="fl-icon-btn" type="button" popovertarget="note-menu"
+                aria-haspopup="menu" aria-expanded="false" aria-label="Note actions">
+          <span class="fl-icon"><img src="images/baseline_more_vert_black_24dp.png" width="22" height="22"></span>
+        </button>
+      </div>
     </div>
 
     <div class="fl-dialog__body">
@@ -170,15 +173,8 @@
       <textarea class="notes-canvas__body" id="edit-body" aria-label="Note" placeholder="Note"></textarea>
     </div>
 
-    <!-- The meta line and the note's actions share the footer: Keep's phone
-         editor keeps both at the bottom. classic.html moves the more button
-         to the header instead. -->
     <div class="fl-dialog__actions notes-editor__footer">
       <p class="notes-editor__meta" id="edit-meta">Edited…</p>
-      <button class="fl-icon-btn" type="button" popovertarget="note-menu"
-              aria-haspopup="menu" aria-expanded="false" aria-label="Note actions">
-        <span class="fl-icon" aria-hidden="true"></span>
-      </button>
     </div>
   </div>
 
@@ -187,18 +183,14 @@
        clicked. Author code closes it on selection (M2). -->
   <div class="fl-menu" id="note-menu" popover aria-label="Note actions">
     <button class="fl-option" role="menuitem" type="button" data-act="labels">
-      <span class="fl-icon" aria-hidden="true"></span> Labels…
+      <span class="fl-icon"><img src="images/baseline_label_important_outline_black_24dp.png" width="20" height="20"></span> Labels
     </button>
     <button class="fl-option" role="menuitem" type="button" data-act="duplicate">
-      <span class="fl-icon" aria-hidden="true"></span> Duplicate
+      <span class="fl-icon"><img src="images/baseline_content_copy_black_24dp.png" width="20" height="20"></span> Duplicate
     </button>
     <button class="fl-option" role="menuitem" type="button" data-act="archive">
-      <span class="fl-icon" aria-hidden="true"></span>
+      <span class="fl-icon"><img src="images/outline_archive_black_24dp.png" width="20" height="20"></span>
       <span id="menu-archive">Archive</span>
-    </button>
-    <hr>
-    <button class="fl-option" role="menuitem" type="button" data-act="delete">
-      <span class="fl-icon" aria-hidden="true"></span> Delete
     </button>
   </div>
 </dialog>

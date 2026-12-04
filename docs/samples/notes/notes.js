@@ -3,9 +3,7 @@
    supplies the components, the platform supplies the dialog/popover focus
    behaviour; nothing here re-implements either.
 
-   One script serves both pages (index.html, classic.html): the pages differ in
-   where the hamburger and the editor's more button sit, never in behaviour, so
-   nothing here looks for a layout.
+   The more button (⋮) and delete sit in the editor's header (Keep pattern).
 
    Deliberately out of scope (see README): persistence, reminders, pinning,
    colours, images, checklists, sharing, multiple labels per note, Trash. */
@@ -33,10 +31,10 @@
   var snack = $("snack");
   var snackMsg = $("snack-msg");
   var snackAction = $("snack-action");
+  var deleteBtn = $("delete-note");
 
-  /* The one element that opens the note menu — in the footer on index.html,
-     in the top bar on classic.html. */
-  var moreButton = document.querySelector('[popovertarget="note-menu"]');
+  /* The note menu button is in the editor's header (Keep pattern). */
+  var moreButton = document.querySelector('#note-menu');
 
   /* The three labels are a fixed set — no label CRUD in a sample. They exist to
      exercise the chip component and view filtering, nothing more. */
@@ -230,6 +228,7 @@
     bodyInput.value = note.body;
     metaLine.textContent = note.meta;
     editorTitle.textContent = isNew ? "New note" : "Edit note";
+    deleteBtn.style.display = isNew ? "none" : "";
     menuArchive.textContent = note.archived ? "Unarchive" : "Archive";
     flint.dialog.open(editor, invoker);
     (isNew ? titleInput : bodyInput).focus();
@@ -341,7 +340,13 @@
     action.run();
   });
 
-  /* --- ⋮ menu ------------------------------------------------------------- */
+  /* Delete button in editor header. */
+  document.getElementById("delete-note").addEventListener("click", function () {
+    if (!current) return;
+    deleteCurrent();
+  });
+
+  /* ⋮ menu ------------------------------------------------------------- */
   menu.addEventListener("click", function (e) {
     var item = e.target.closest('[role="menuitem"]');
     if (!item) return;
@@ -351,7 +356,6 @@
     if (act === "labels") openLabels();
     else if (act === "archive") archiveCurrent();
     else if (act === "duplicate") duplicateCurrent();
-    else if (act === "delete") deleteCurrent();
   });
 
   function archiveCurrent() {
