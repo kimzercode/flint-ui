@@ -14,3 +14,13 @@ docs-site/node_modules/
 
 # Local screenshots
 /Screenshot*.png
+
+# Local reference material and prototypes (per AGENTS.md: stay untracked)
+/*-docs/
+/google-keep-gdrive-references/
+/prototype/
+/m2.material.io*.png
+/test*.html
+
+# and the master-detail reference folder
+/layout-docs-master-detail/
