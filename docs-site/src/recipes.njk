@@ -121,9 +121,8 @@ lead: Compositions of existing components — no new CSS in the library, just th
   <p>The form factor Google Keep web uses, assembled from the 0.5 components.
      Nothing here is new CSS beyond the two recipes above — and
      <a href="{{ assetRoot }}samples/notes/index.html">samples/notes</a> is the whole
-     thing built for real. It ships in two chrome arrangements
-     (<a href="{{ assetRoot }}samples/notes/classic.html">classic</a> beside it), sharing
-     one stylesheet and one script:</p>
+     thing built for real. One chrome arrangement: hamburger inside the search pill,
+     menu in the editor's meta footer. Shared stylesheet and script:</p>
   <table class="docs-table">
     <thead>
       <tr><th>Region</th><th>Mobile (&lt;905px)</th><th>Desktop (≥905px)</th><th>Component</th></tr>
@@ -137,7 +136,7 @@ lead: Compositions of existing components — no new CSS in the library, just th
       </tr>
       <tr>
         <td>Top bar</td>
-        <td colspan="2" style="text-align:center">Transparent, no visible title — the search pill takes the slot; the hamburger sits inside it (Keep) or beside it (classic)</td>
+        <td colspan="2" style="text-align:center">Transparent, no visible title — the search pill takes the slot; the hamburger sits inside it (Keep)</td>
         <td><a href="components/top-app-bar.html">Top app bar</a> — <code>--transparent</code> + <code>__search</code></td>
       </tr>
       <tr>
@@ -163,7 +162,7 @@ lead: Compositions of existing components — no new CSS in the library, just th
       </tr>
       <tr>
         <td>Per-note menu</td>
-        <td colspan="2" style="text-align:center">⋮ dropdown in the editor's meta footer (Keep) or top bar (classic)</td>
+        <td colspan="2" style="text-align:center">⋮ dropdown in the editor's meta footer (Keep)</td>
         <td><a href="components/menu.html">Menu</a> — a popover <em>inside</em> the dialog (a modal makes its siblings inert)</td>
       </tr>
       <tr>
@@ -180,10 +179,7 @@ lead: Compositions of existing components — no new CSS in the library, just th
   </table>
   <p><a href="{{ assetRoot }}samples/notes/index.html">samples/notes</a> is this table
      built for real — 6 seed notes, views, labels, search, a borderless
-     editor, duplicate, archive and a working Undo. Its
-     <a href="{{ assetRoot }}samples/notes/classic.html">classic arrangement</a> is the
-     same app with the hamburger beside the pill and the note menu in the
-     editor bar. The reduced skeleton is still
+     editor, duplicate, archive and a working Undo. The reduced skeleton is still
      <a href="{{ assetRoot }}demos/recipe-keep.html">demos/recipe-keep.html</a>. The app
      logic (notes data, masonry, undo, discard-blank) is author code by
      contract; the recipe supplies every piece of chrome.</p>

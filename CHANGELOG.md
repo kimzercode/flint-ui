@@ -157,11 +157,9 @@ the notes sample is the only thing rebuilt.
 
 ### Changed
 
-- **Notes sample rebuilt against the Keep references**, in two chrome
-  arrangements that share one stylesheet and one script:
-  `samples/notes/index.html` (hamburger inside the search pill, note actions in
-  the meta footer) and `samples/notes/classic.html` (hamburger beside the pill,
-  actions in the editor's top bar).
+- **Notes sample rebuilt against the Keep references**, using the single
+  arrangement (`samples/notes/index.html`): hamburger inside the search pill,
+  note actions in the editor's top bar (delete and more buttons).
 - The phone bar has **no visible title** — the search pill takes the title's
   slot; the `<h1>` remains for heading navigation. The drawer names the app on
   phones and its selected row names the view.
@@ -169,11 +167,10 @@ the notes sample is the only thing rebuilt.
   600px), placed row-major by the sample; balanced CSS columns remain the no-JS
   fallback. No compose bar: the FAB creates notes at every width.
 - **Borderless editor canvas** — naked title/body controls with `aria-label`s
-  instead of fields, a meta-footer hairline ("Edited …") and the note actions
-  there or in the top bar. Labels moved to a small radio-row dialog opened from
+  instead of fields, a meta-footer hairline ("Edited …") and note actions in
+  the top bar. Labels moved to a small radio-row dialog opened from
   ⋮ → Labels….
-- Drawer: brand row on phones, labels caption, Archive in its own bottom group,
-  and a link between the two arrangements in the footer.
+- Drawer: brand row on phones, labels caption, Archive in its own bottom group.
 
 ## [0.5.0] — 2026-11-18
 
